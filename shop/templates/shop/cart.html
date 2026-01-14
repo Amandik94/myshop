@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<h1 class="text-center my-4">Корзина</h1>
+<div class="container">
+    <ul class="list-group">
+        {% for product in products %}
+        <li>{{ product.name }} - {{ product.quantity }} шт. - {{ product.total_price }} тг. <a href="{% url 'delete_from_cart' product.id %}">Удалить</a></li>          
+        {% endfor %}
+    </ul>
+    <div class="text-center my-4">
+        <h3>Итого: {{ total }} тг.</h3>
+        <a href="{% url 'product_list' %}">Продолжить покупки</a>
+    </div>
+</div>

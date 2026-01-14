@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+
+<h1 class="text-center my-4">Список товаров</h1>
+<div class="container">
+    <ul class="list-group">
+        {% for product in products %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ product.name }} - {{ product.price }} тг.
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary btn-sm">Добавить в корзину</a>
+        </li>
+        {% endfor %}
+    </ul>
+    <div class="text-center my-4">
+        <a href="{% url 'view_cart' %}" class="btn btn-success">Перейти в корзину</a>
+    </div>
+</div>  
+</body>
+</html>
